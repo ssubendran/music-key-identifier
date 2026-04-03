@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Key Finder — Camelot Wheel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-inner">
+        <h1>Key Finder</h1>
+        <p class="subtitle">Real-time musical key detection</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Camelot Wheel -->
+      <section class="wheel-section">
+        <div class="wheel-wrapper">
+          <svg id="camelot-wheel" viewBox="-160 -160 320 320" aria-label="Camelot Wheel"></svg>
+          <div class="wheel-center-label">
+            <span id="center-position">?</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Info Panel -->
+      <section class="info-section">
+        <!-- Current Key Card -->
+        <div class="card key-card">
+          <div class="card-label">Detected Key</div>
+          <div class="key-display">
+            <div class="camelot-badge" id="camelot-badge">
+              <span id="camelot-number">–</span><span id="camelot-letter"></span>
+            </div>
+            <div class="key-text">
+              <div class="key-name" id="key-name">Waiting…</div>
+              <div class="key-type" id="key-type"></div>
+            </div>
+          </div>
+          <div class="confidence-section">
+            <div class="confidence-row">
+              <span class="conf-label">Confidence</span>
+              <span class="conf-value" id="conf-value">—</span>
+            </div>
+            <div class="confidence-track">
+              <div class="confidence-fill" id="confidence-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compatible Keys Card -->
+        <div class="card compat-card" id="compat-card">
+          <div class="card-label">Compatible Keys</div>
+          <div class="compat-grid" id="compat-grid">
+            <div class="compat-empty">Start listening to see compatible keys</div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button id="listen-btn" class="listen-btn" aria-label="Start Listening">
+            <span class="btn-icon" id="btn-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </span>
+            <span id="btn-label">Start Listening</span>
+          </button>
+          <div class="status-pill" id="status-pill">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Ready</span>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-swatch inner-swatch"></span>
+            <span>A = Minor (inner ring)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch outer-swatch"></span>
+            <span>B = Major (outer ring)</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
